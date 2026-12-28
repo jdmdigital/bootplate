@@ -1,0 +1,53 @@
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Buttons</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="d-flex flex-wrap gap-5">
+	<button type="button" class="btn-solid theme-primary">Solid</button>
+	<button type="button" class="btn-outline theme-primary">Outline</button>
+	<button type="button" class="btn-subtle theme-primary">Subtle</button>
+	<button type="button" class="btn-solid theme-success">Success</button>
+	<button type="button" class="btn-solid theme-danger">Danger</button>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Alert</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="alert theme-primary" role="alert">Colors are a separate class in Bootstrap 6: <code>alert theme-primary</code>.</div>
+<!-- /wp:html -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Accordion</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="accordion">
+	<details class="accordion-item" name="demo" open>
+		<summary class="accordion-header">Does it need JavaScript?</summary>
+		<div class="accordion-body">No. It's the browser's own details element.</div>
+	</details>
+	<details class="accordion-item" name="demo">
+		<summary class="accordion-header">Can only one be open?</summary>
+		<div class="accordion-body">Yes, when they share a name.</div>
+	</details>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Dialog</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#demo-dialog">Open the dialog</button>
+<dialog class="dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+	<div class="dialog-header">
+		<h3 class="dialog-title fs-lg" id="demo-dialog-title">Hello</h3>
+		<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+	</div>
+	<div class="dialog-body">This used to be called a modal.</div>
+</dialog>
+<!-- /wp:html -->

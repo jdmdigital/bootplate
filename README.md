@@ -1,33 +1,73 @@
 # Bootplate
-**A wicked-fast, mobile-first, Bootstrap 4 theme framework for building awesome WordPress websites.**
 
-![alt tag](https://jdmdigital.co/wp-content/uploads/2016/03/bootplate-screenshot-v06.jpg)
+**A dead-simple Bootstrap 6 starter theme for WordPress.** It's for people who know Bootstrap and are new to WordPress themes.
 
-## Preview and Docs
-We've combined a working theme preview with a documentation site.  What you see at [bootplate.jdmdigital.co](http://bootplate.jdmdigital.co) is the "parent" theme.  It's pretty basic, and that's intentional.  It's designed to be [extened via plugins](http://bootplate.jdmdigital.co/plugins/) and [transformed using child themes](http://bootplate.jdmdigital.co/themes/)--just like [Bootstrap](http://getbootstrap.com) itself.
+[**Try it in your browser**](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jdmdigital/bootplate/bootstrap-6/demo/blueprint.json). WordPress Playground starts a private copy with sample content. Edit anything you like. It's gone when you close the tab.
 
-**Check it out at: [http://bootplate.jdmdigital.co](http://bootplate.jdmdigital.co)**
+![Bootplate's home page](screenshot.png)
 
-You'll find we've actually combined classes and grid options from production-ready Bootstrap 3.3.6 and from Bootstrap 4-alpha 2.  Sprinkle on a little performance work and some WordPress best practices, and you'll find Bootplate should be your go-to for all Bootstrap-based WordPress theme design projects.
+> **This branch is an alpha, because Bootstrap 6 is.** It uses Bootstrap 6.0.0-alpha.2, and class names can still change before the final release. Bootstrap 6 needs Chrome or Edge 138, Firefox 147, or Safari 26, so older browsers will look broken. For a client site today, wait.
 
-## Vision
-Building even totally custom WordPress themes contains a lot of repetition.  There are certain templates you just end up re-creating again and again.  Worse, you end up using a lot of functions that make the theme play well with WordPress, popular WordPress plugin classes, as well as different versions of Bootstrap.
+## Install
 
-Our vision for Bootplate is pretty simple.   Here goes.
+You need WordPress 6.5 or newer and PHP 7.4 or newer.
 
-* Use WordPress Themeing Best Practices
-* Extend via Plugins (not theme-specific)
-* Customize using Vanilla CSS (with some helpful stuff already there) 
-* Build for Bootstrap v4 Aplha 2, with fallbacks and custom CSS for production-ready Bootstrap 3.3.x
-* Mobile-first, Fast-loading (no bloat)
-* No Branding--at least not ours
-* Free and Open Source
+1. [Download the zip](https://github.com/jdmdigital/bootplate/archive/refs/heads/bootstrap-6.zip).
+2. In WordPress, go to **Appearance > Themes > Add New Theme > Upload Theme**.
+3. Activate it, then make a menu at **Appearance > Menus** and assign it to "Main menu".
 
-There are several projects on GitHub now that helped inspire this project, including BREW, Bones, and 320.  But, this is really a starter theme for professional web designers and developers.  It doesn't include all the fancy theme customizations stuff.  Presumaby, you'll want to totally transform it--just like you would totally transform the Bootstrap theme and simply use it as a framework.
+**Coming from Bootplate 1.x?** This is a rewrite. Child themes, page templates, and Bootplate settings from 1.x won't carry over, so try it on a copy of your site first.
 
-That's the vision (or intent, anyway).  Stay tuned.
+## What's in the box
 
-## Support the Project
-Bootplate is a free and open-source project produced (with love) by the nerds at [JDM Digital](http://jdmdigital.co).  If you’d like to help support it, we’d love to have you submit an issue or contribute to the project here, on GitHub.  You could also buy the team at JDM Digital a beer (and keep Bootplate free).  Or enable a little "Theme Credit" in the footer of your site (it's off by default).
+Read them in this order and you'll know how a WordPress theme works.
 
-If none of that sounds interesting, we're pretty much out of ideas.
+| File | What it does |
+| --- | --- |
+| `style.css` | Names the theme, sets your brand color, and holds your CSS |
+| `functions.php` | Turns features on and loads Bootstrap |
+| `header.php`, `footer.php` | The top and bottom of every page |
+| `page.php` | One page |
+| `single.php` | One blog post |
+| `index.php` | Every list of posts: blog, categories, search |
+| `404.php`, `comments.php`, `searchform.php` | What they sound like |
+| `parts/` | Pieces the templates share: the title band and the post card |
+| `page-templates/` | Extra layouts you can pick in the editor |
+| `inc/` | Makes WordPress menus print Bootstrap markup. You can ignore it |
+| `assets/bootstrap/` | Bootstrap itself, unmodified apart from the source map links |
+| `demo/` | Sample content for the live demo. Safe to delete |
+
+## Make it yours
+
+- **Change the brand color.** Open `style.css` and replace `violet` with another Bootstrap color.
+- **Write CSS.** Put it at the bottom of `style.css`. It beats Bootstrap without `!important`.
+- **Pick light or dark.** The theme follows each visitor's setting. To choose for them, add `data-bs-theme="light"` to the `<html>` tag in `header.php`.
+- **Add a layout.** Copy a file in `page-templates/` and change its `Template Name`.
+- **Add a title line.** Fill in the **Excerpt** box on any page or post.
+- **Use a photo behind the title.** Set a **Featured image**.
+
+## Bootstrap 6 in one minute
+
+| You used to write | Now write |
+| --- | --- |
+| `btn btn-primary` | `btn-solid theme-primary` |
+| `btn btn-outline-primary` | `btn-outline theme-primary` |
+| `col-md-6`, `d-lg-none` | `md:col-6`, `lg:d-none` |
+| `text-primary`, `text-muted` | `fg-primary`, `fg-2` |
+| `dropdown-menu`, `dropdown-item` | `menu`, `menu-item` |
+| `modal`, `offcanvas` | `dialog`, `drawer` |
+| `p-3` (1rem) | `p-5` (1rem). The spacing scale now goes to 12 |
+
+The rest is in [Bootstrap's migration guide](https://getbootstrap.com/docs/6.0/guides/migration/).
+
+Bootstrap's JavaScript is now a module, so there's no `bootstrap` global. Components with `data-bs-*` attributes work on their own.
+
+## Update Bootstrap
+
+Replace the two files in `assets/bootstrap/` with `bootstrap.min.css` and `bootstrap.bundle.min.js` from the new release, then change the version number in `functions.php`.
+
+## License
+
+Bootplate is free, under the GPL v2 or later. Bootstrap is MIT licensed. Made with love by [JDM Digital](https://jdmdigital.co).
+
+[Open an issue](https://github.com/jdmdigital/bootplate/issues) if something's broken.

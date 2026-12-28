@@ -1,0 +1,27 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Bootplate demo",
+		"author": "jdmdigital",
+		"description": "The Bootplate theme with sample content, on the latest WordPress."
+	},
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"login": true,
+	"steps": [
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "git:directory",
+				"url": "https://github.com/jdmdigital/bootplate",
+				"ref": "bootstrap-6",
+				"refType": "branch"
+			},
+			"options": { "activate": true, "targetFolderName": "bootplate" }
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; require get_template_directory() . '/demo/setup.php';"
+		}
+	]
+}
